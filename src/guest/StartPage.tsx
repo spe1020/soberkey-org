@@ -6,6 +6,7 @@ function MeetingCard({ meeting }: { meeting: Meeting }) {
     ['Format', meeting.format],
     ['Cost', meeting.cost],
     ['Joining', meeting.joining],
+    ['Can you just listen?', meeting.listening],
     ['What others see', meeting.visibility],
   ];
 

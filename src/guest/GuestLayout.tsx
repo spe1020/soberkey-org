@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 
 export function GuestLayout({ children }: { children: ReactNode }) {
   return (
@@ -9,12 +9,12 @@ export function GuestLayout({ children }: { children: ReactNode }) {
           <Link to="/" className="flex min-h-11 items-center text-lg font-semibold">
             Sobrkey
           </Link>
-          <Link
+          <NavLink
             to="/help"
             className="flex min-h-11 items-center rounded-md border-2 border-current px-4 font-semibold"
           >
             Need help now?
-          </Link>
+          </NavLink>
         </div>
       </header>
       <main className="mx-auto max-w-2xl space-y-6 px-4 py-6">{children}</main>

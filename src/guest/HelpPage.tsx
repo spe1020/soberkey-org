@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 import { CHECKED_ON } from './meetings';
 import { primaryLink, textLink } from './styles';
 
@@ -6,6 +8,7 @@ const section = 'space-y-3 rounded-lg border bg-card p-4';
 export function HelpPage() {
   return (
     <>
+      <Link to="/" className={textLink}>Back to meetings</Link>
       <h1 tabIndex={-1} className="text-3xl font-bold">Help now (United States)</h1>
 
       <section className={section}>

@@ -42,6 +42,8 @@ describe('guest entry', () => {
 
     expect(screen.getByRole('link', { name: 'Call 988' })).toHaveAttribute('href', 'tel:988');
     expect(screen.getByRole('link', { name: 'Call 911' })).toHaveAttribute('href', 'tel:911');
+    expect(screen.getByRole('link', { name: 'Need help now?' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Back to meetings' })).toHaveAttribute('href', '/');
     expect(connection).not.toHaveBeenCalled();
   });
 
