@@ -89,6 +89,15 @@ describe('guest entry', () => {
     expect(storage).not.toHaveBeenCalled();
   });
 
+  it('goes from the emergency part to the 988 options', () => {
+    window.history.pushState({}, '', '/help');
+    render(<GuestApp />);
+
+    fireEvent.click(screen.getByRole('link', { name: 'Emotional crisis? Find 988 call and text options' }));
+
+    expect(screen.getByRole('heading', { name: 'Emotional distress or mental health crisis' })).toHaveFocus();
+  });
+
   it('opens a part of the help page directly', () => {
     window.history.pushState({}, '', '/help#alcohol-withdrawal');
     render(<GuestApp />);

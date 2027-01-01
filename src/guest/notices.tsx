@@ -1,4 +1,5 @@
 /** Privacy sentences, from section 5.5 of the wording plan. */
+import type { ReactNode } from 'react';
 
 export function AccountNote() {
   return (
@@ -9,8 +10,18 @@ export function AccountNote() {
   );
 }
 
+/** A link to another organization with its notice, kept visibly together. */
+export function Outside({ children }: { children: ReactNode }) {
+  return (
+    <div className="space-y-1">
+      <div>{children}</div>
+      <WebsiteNotice />
+    </div>
+  );
+}
+
 /** Goes after a link to another organization, and below any call or text button. */
-export function WebsiteNotice() {
+function WebsiteNotice() {
   return (
     <p className="text-sm">
       This opens another organization's website. It can see your internet address and may use

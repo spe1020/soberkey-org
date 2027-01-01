@@ -25,18 +25,20 @@ export function EmergencyText() {
 /** Help page, alcohol withdrawal. Placeholder. */
 export function WithdrawalText() {
   return (
-    <>
-      <p>
-        <strong>Talk to a doctor before you stop or cut down.</strong> If you drink heavily or
-        regularly, stopping suddenly can be dangerous. If you already feel unwell after stopping,
-        contact a doctor right away or go to an emergency room. In an emergency, call 911.
-      </p>
-      <p>
-        <a href="https://medlineplus.gov/ency/article/000764.htm" rel="noreferrer" className={textLink}>
-          Read about alcohol withdrawal on MedlinePlus
-        </a>
-      </p>
-    </>
+    <p>
+      <strong>Talk to a doctor before you stop or cut down.</strong> If you drink heavily or
+      regularly, stopping suddenly can be dangerous. If you already feel unwell after stopping,
+      contact a doctor right away or go to an emergency room. In an emergency, call 911.
+    </p>
+  );
+}
+
+/** Help page, where the placeholder sends a reader for more. */
+export function WithdrawalSource() {
+  return (
+    <a href="https://medlineplus.gov/ency/article/000764.htm" rel="noreferrer" className={textLink}>
+      Read about alcohol withdrawal on MedlinePlus
+    </a>
   );
 }
 

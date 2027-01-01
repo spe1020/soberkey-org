@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
-import { EmergencyText, WithdrawalText } from './medical';
+import { EmergencyText, WithdrawalSource, WithdrawalText } from './medical';
 import { CHECKED_ON } from './meetings';
-import { AccountNote, WebsiteNotice } from './notices';
+import { AccountNote, Outside } from './notices';
 import { primaryLink, textLink, urgentLink } from './styles';
 
 /** One kind of help. The id is a link target; scroll-mt clears the sticky header. */
@@ -33,6 +33,10 @@ export function HelpPage() {
         {/* Ahead of the text, so it is on the first screen of a small phone. */}
         <a href="tel:911" className={urgentLink}>Call 911</a>
         <EmergencyText />
+        {/* 988 is about two screens down on a phone. */}
+        <Link to="/help#emotional-distress" className={textLink}>
+          Emotional crisis? Find 988 call and text options
+        </Link>
       </Need>
 
       <Need id="alcohol-withdrawal" title="Alcohol withdrawal — stopping or cutting down safely">
@@ -43,6 +47,9 @@ export function HelpPage() {
           </Link>
           <a href="tel:911" className={urgentLink}>Severe symptoms right now? Call 911</a>
         </div>
+        <Outside>
+          <WithdrawalSource />
+        </Outside>
       </Need>
 
       <Need id="emotional-distress" title="Emotional distress or mental health crisis">
@@ -69,13 +76,13 @@ export function HelpPage() {
           apply.
         </p>
         <a href="sms:741741" className={primaryLink}>Text 741741</a>
-        {/* After both services, so the notice sits below every call and text button. */}
-        <p>
+        {/* After every call and text button, since this one opens a website. */}
+        <h3 className="border-t pt-3 text-lg font-semibold">988 online chat</h3>
+        <Outside>
           <a href="https://988lifeline.org/get-help/" rel="noreferrer" className={textLink}>
             Find 988 online chat
           </a>
-        </p>
-        <WebsiteNotice />
+        </Outside>
       </Need>
 
       <Need id="professional-treatment" title="Professional treatment and medical care">
@@ -91,23 +98,23 @@ export function HelpPage() {
           (1-800-662-HELP), or search for a treatment facility near you on FindTreatment.gov.
         </p>
         <a href="tel:1-800-662-4357" className={primaryLink}>Call 1-800-662-4357</a>
-        <p>
+        <Outside>
           <a href="https://findtreatment.gov/" rel="noreferrer" className={textLink}>
             Search for treatment on FindTreatment.gov
           </a>
-        </p>
-        <WebsiteNotice />
-        <h3 className="text-lg font-semibold">NIAAA Alcohol Treatment Navigator</h3>
+        </Outside>
+        <h3 className="border-t pt-3 text-lg font-semibold">NIAAA Alcohol Treatment Navigator</h3>
         <p>
           A guide from the National Institute on Alcohol Abuse and Alcoholism that helps adults find
           and compare professional alcohol treatment options — including programs, therapists, and
           doctors — for themselves or an adult loved one. If you're looking for help for a teen, the
           Navigator links to separate adolescent treatment resources.
         </p>
-        <a href="https://alcoholtreatment.niaaa.nih.gov/" rel="noreferrer" className={primaryLink}>
-          Open the NIAAA Alcohol Treatment Navigator
-        </a>
-        <WebsiteNotice />
+        <Outside>
+          <a href="https://alcoholtreatment.niaaa.nih.gov/" rel="noreferrer" className={primaryLink}>
+            Open the NIAAA Alcohol Treatment Navigator
+          </a>
+        </Outside>
       </Need>
 
       <Need id="peer-support" title="Peer support — connecting with people who understand">

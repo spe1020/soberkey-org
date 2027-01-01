@@ -31,13 +31,24 @@ describe('guest privacy', () => {
     window.history.pushState({}, '', '/help');
     const { container } = render(<GuestApp />);
 
-    for (const id of ['emotional-distress', 'professional-treatment']) {
+    for (const id of ['alcohol-withdrawal', 'emotional-distress', 'professional-treatment']) {
       const part = container.querySelector(`#${id}`)!;
       const all = [...part.querySelectorAll('a, p')];
       const firstNotice = all.findIndex((el) => el.textContent?.startsWith('This opens another'));
       const lastCall = all.reduce((at, el, i) => (/^(tel|sms):/.test(el.getAttribute('href') ?? '') ? i : at), -1);
       expect(lastCall).toBeGreaterThan(-1);
       expect(firstNotice).toBeGreaterThan(lastCall);
+    }
+  });
+
+  it('puts a website notice with every link that leaves from the help page', () => {
+    window.history.pushState({}, '', '/help');
+    const { container } = render(<GuestApp />);
+
+    const links = [...container.querySelectorAll('a[href^="http"]')];
+    expect(links).toHaveLength(4);
+    for (const link of links) {
+      expect(link.parentElement!.nextElementSibling).toHaveTextContent(/^This opens another/);
     }
   });
 
