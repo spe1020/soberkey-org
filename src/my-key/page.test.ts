@@ -152,7 +152,8 @@ describe('saved key page', () => {
     const entry = { type: 'nsec', pubkey: key.pubkey, data: { nsec: key.nsec } };
     open([entry]);
     find();
-    expect(text()).toContain('This key is still in this browser. You can remove it by clearing');
+    expect(text()).toContain("This key is still in this browser. After you've checked");
+    expect(text()).toContain('remove the saved keys by clearing');
     expect(text()).toContain('check that every key you want to keep works in another app');
   });
 
@@ -191,6 +192,7 @@ describe('saved key page', () => {
     find();
 
     expect(text()).toContain('No saved key was found here.');
+    expect(text()).toContain("If you're in a private window");
     const links = screen.getAllByRole('link').map((link) => link.getAttribute('href'));
     expect(links).toEqual(
       expect.arrayContaining([
@@ -216,6 +218,7 @@ describe('saved key page', () => {
     find();
 
     expect(text()).toContain("Don't clear this browser's data");
+    expect(text()).toContain('Check your Downloads for nostr-nsec-key.txt.');
     expect(text()).not.toContain('No saved key was found');
     expect(text().toLowerCase()).not.toContain(marker.toLowerCase());
     for (const log of logs) expect(log).not.toHaveBeenCalled();

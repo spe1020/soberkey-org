@@ -7,6 +7,9 @@ import { lookForKeys, secretFor, type Saved, type SavedKey } from './read';
 /** The old app answered at each of these, and each has its own saved data. */
 const ADDRESSES = ['sobrkey.org', 'www.sobrkey.org', 'soberkey-org.vercel.app'];
 
+const UNREADABLE = "Something is saved here that this page can't read.";
+const CHECK_DOWNLOADS = 'Check your Downloads for nostr-nsec-key.txt.';
+
 const FAILED = "That didn't work. Don't clear this browser's data: your key may still be in it.";
 
 export function startKeyPage(page: Document) {
@@ -116,6 +119,7 @@ export function startKeyPage(page: Document) {
     const box = element('div');
     box.append(
       element('p', 'Open this page in the same browser you used before, not inside an email or chat app.'),
+      element('p', "If you're in a private window, try a regular window in the same browser."),
       element('p', 'Also look in your Downloads for a file called nostr-nsec-key.txt. The old sign-up had you download it.'),
       element('p', 'Safari can delete a site\'s saved data after seven days of Safari use without a tap on that site, so don\'t wait.'),
       element('p', 'The old site ran at more than one address, and each keeps its own data. Also try:'),
@@ -135,7 +139,7 @@ export function startKeyPage(page: Document) {
 
   const NOTHING_TO_LIST = {
     blocked: ["This browser is blocking saved data, so the page can't look. Try outside private browsing, or allow this site to save data. Don't clear anything.", 'warning'],
-    damaged: ["Something is saved here, but this page can't read it. Don't clear this browser's data: your key may still be in it.", 'warning'],
+    damaged: [`${UNREADABLE} Don't clear this browser's data: your key may still be in it. ${CHECK_DOWNLOADS}`, 'warning'],
     none: ['No saved key was found here.', ''],
   };
 
@@ -148,7 +152,7 @@ export function startKeyPage(page: Document) {
 
     const parts: HTMLElement[] = saved.keys.map(account);
     if (saved.unreadable) {
-      parts.push(element('p', "Something else is saved here that this page can't read. Don't clear this browser's data: a key may still be in it.", 'warning'));
+      parts.push(element('p', `${UNREADABLE} Don't clear this browser's data: a key may still be in it. ${CHECK_DOWNLOADS}`, 'warning'));
     }
     if (saved.extension) {
       parts.push(element('p', 'An account here used a browser extension. Its key is in the extension, not on this site.'));
@@ -161,8 +165,8 @@ export function startKeyPage(page: Document) {
       // No way to clear is offered while something here can't be read: it may be a key.
       const clearing = saved.unreadable
         ? ''
-        : " You can remove them by clearing this site's data in your browser's settings. Before clearing this site's data, check that every key you want to keep works in another app. Clearing this site's data also removes the wallet connection and messages saved here.";
-      parts.push(element('p', still + (saved.keys.length === 1 ? clearing.replace('remove them', 'remove it') : clearing)));
+        : " After you've checked that every key you want to keep works in another app, you can remove the saved keys by clearing this site's data in your browser settings. This also removes the wallet connection and messages saved here.";
+      parts.push(element('p', still + clearing));
     } else if (!saved.unreadable) {
       parts.push(element('p', 'No saved key was found here.'), otherPlaces());
     }
