@@ -862,10 +862,10 @@ function ArticleModal({ article, onClose }: { article: NostrEvent; onClose: () =
           ))}
         </div>
 
-        <div 
-          className="prose prose-slate max-w-none prose-headings:font-bold prose-h1:text-3xl prose-h2:text-2xl prose-h3:text-xl prose-p:leading-relaxed prose-a:text-blue-600 prose-a:underline"
-          dangerouslySetInnerHTML={{ __html: article.content.replace(/\n/g, '<br />') }}
-        />
+        {/* Article text comes from relays and is shown as text (SK-SEC-001). */}
+        <div className="whitespace-pre-wrap break-words leading-relaxed">
+          {article.content}
+        </div>
 
         <div className="flex justify-end gap-2 pt-4 border-t">
           <Button variant="outline" onClick={onClose}>
