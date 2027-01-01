@@ -17,7 +17,7 @@ export function GuestLayout({ children }: { children: ReactNode }) {
           </NavLink>
         </div>
       </header>
-      <main className="mx-auto max-w-2xl space-y-6 px-4 py-6">{children}</main>
+      <main className="mx-auto max-w-2xl space-y-4 px-4 py-4 sm:space-y-6 sm:py-6">{children}</main>
     </div>
   );
 }
