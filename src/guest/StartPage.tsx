@@ -24,13 +24,13 @@ function MeetingCard({ meeting }: { meeting: Meeting }) {
       <a href={meeting.link.href} rel="noreferrer" className={primaryLink}>
         {meeting.link.label}
       </a>
-      <p className="text-sm">
-        Link not working? Try the{' '}
+      <div className="text-sm">
+        <p>Link not working? Try the organizer's other page:</p>
         <a href={meeting.fallback.href} rel="noreferrer" className={textLink}>
           {meeting.fallback.label}
         </a>
-        .
-      </p>
+        <p>If their whole site is down, choose another organizer on this page.</p>
+      </div>
     </article>
   );
 }
@@ -39,16 +39,15 @@ export function StartPage() {
   return (
     <>
       <div className="space-y-3">
-        <h1 className="text-3xl font-bold">Thinking about drinking less, or newly alcohol-free?</h1>
+        <h1 tabIndex={-1} className="text-3xl font-bold">Thinking about drinking less, or newly alcohol-free?</h1>
         <p>
           You can just look. Here are three places to find an online meeting run by people, not by
           Sobrkey. This page doesn't ask for your name or an account.
         </p>
-        <p>
-          In crisis?{' '}
-          <a href="tel:988" className={textLink}>Call 988</a>. In immediate danger?{' '}
-          <a href="tel:911" className={textLink}>Call 911</a>.
-        </p>
+        <div className="flex flex-wrap gap-x-6">
+          <a href="tel:988" className={textLink}>In crisis? Call 988</a>
+          <a href="tel:911" className={textLink}>In immediate danger? Call 911</a>
+        </div>
       </div>
 
       <p className="rounded-lg border bg-muted p-4">

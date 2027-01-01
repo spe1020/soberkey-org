@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 
 import { ScrollToTop } from '@/components/ScrollToTop';
 import { GuestLayout } from './GuestLayout';
@@ -19,6 +19,26 @@ function useDeviceTheme() {
   }, []);
 }
 
+const TITLES: Record<string, string> = {
+  '/': 'Sobrkey - Find a meeting or get help now',
+  '/help': 'Help now - Sobrkey',
+};
+
+/** Names each page and, after a move within the site, focuses its heading. */
+function AnnouncePage() {
+  const { pathname } = useLocation();
+  const previous = useRef(pathname);
+
+  useEffect(() => {
+    document.title = TITLES[pathname] ?? 'Page not available - Sobrkey';
+    if (previous.current === pathname) return;
+    previous.current = pathname;
+    document.querySelector('h1')?.focus({ preventScroll: true });
+  }, [pathname]);
+
+  return null;
+}
+
 /**
  * The public entry. It is deliberately outside the account, wallet, messaging
  * and relay providers: nothing here reads storage or opens a connection.
@@ -29,6 +49,7 @@ export function GuestApp() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <AnnouncePage />
       <GuestLayout>
         <Routes>
           <Route path="/" element={<StartPage />} />
@@ -37,7 +58,7 @@ export function GuestApp() {
             path="*"
             element={
               <>
-                <h1 className="text-3xl font-bold">This page isn't available</h1>
+                <h1 tabIndex={-1} className="text-3xl font-bold">This page isn't available</h1>
                 <Link to="/" className={textLink}>Find a meeting</Link>
               </>
             }

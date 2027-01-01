@@ -45,6 +45,15 @@ describe('guest entry', () => {
     expect(connection).not.toHaveBeenCalled();
   });
 
+  it('names the help page and focuses its heading', () => {
+    render(<GuestApp />);
+
+    fireEvent.click(screen.getByRole('link', { name: 'Need help now?' }));
+
+    expect(document.title).toBe('Help now - Sobrkey');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
+  });
+
   it('opens the help page directly', () => {
     window.history.pushState({}, '', '/help');
     render(<GuestApp />);

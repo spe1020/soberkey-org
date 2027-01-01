@@ -6,7 +6,7 @@ const section = 'space-y-3 rounded-lg border bg-card p-4';
 export function HelpPage() {
   return (
     <>
-      <h1 className="text-3xl font-bold">Help now (United States)</h1>
+      <h1 tabIndex={-1} className="text-3xl font-bold">Help now (United States)</h1>
 
       <section className={section}>
         <h2 className="text-xl font-semibold">Emergency</h2>

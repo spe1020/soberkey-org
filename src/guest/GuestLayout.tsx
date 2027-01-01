@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 export function GuestLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b">
+      <header className="sticky top-0 z-10 border-b bg-background">
         <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-2">
           <Link to="/" className="flex min-h-11 items-center text-lg font-semibold">
             Sobrkey
