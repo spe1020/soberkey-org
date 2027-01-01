@@ -12,6 +12,16 @@ export default defineConfig(() => ({
   plugins: [
     react(),
   ],
+  build: {
+    // No shared helper script: the key page and the guest pages load nothing in common.
+    modulePreload: { polyfill: false },
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, "index.html"),
+        myKey: path.resolve(__dirname, "my-key.html"),
+      },
+    },
+  },
   test: {
     globals: true,
     environment: 'jsdom',

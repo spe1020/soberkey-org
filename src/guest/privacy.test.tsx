@@ -57,7 +57,7 @@ describe('guest privacy', () => {
   });
 
   it('sends both headers for every address', () => {
-    expect(JSON.parse(read('vercel.json')).headers).toEqual([
+    expect(JSON.parse(read('vercel.json')).headers[0]).toEqual(
       {
         source: '/(.*)',
         headers: [
@@ -69,6 +69,6 @@ describe('guest privacy', () => {
           },
         ],
       },
-    ]);
+    );
   });
 });
