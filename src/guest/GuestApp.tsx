@@ -25,23 +25,25 @@ const TITLES: Record<string, string> = {
 };
 
 /**
- * Names each page and, after a move within the site, focuses its heading. A link
- * to one part of a page goes to that part, also when the page is opened there.
+ * Names each page. A link to one part of a page goes to that part, also when the
+ * page is opened there. Any other link goes to the top and focuses the heading,
+ * also a link to the page already open.
  */
 function AnnouncePage() {
   const { pathname, hash, key } = useLocation();
-  const previous = useRef(pathname);
+  const previous = useRef(key);
 
   useEffect(() => {
     document.title = TITLES[pathname] ?? 'Page not available - Sobrkey';
-    const moved = previous.current !== pathname;
-    previous.current = pathname;
+    const moved = previous.current !== key;
+    previous.current = key;
 
     const part = hash ? document.getElementById(hash.slice(1)) : null;
     if (part) {
       part.querySelector('h2')?.focus({ preventScroll: true });
       part.scrollIntoView?.();
     } else if (moved) {
+      window.scrollTo(0, 0);
       document.querySelector('h1')?.focus({ preventScroll: true });
     }
   }, [pathname, hash, key]);

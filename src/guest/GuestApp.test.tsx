@@ -89,6 +89,21 @@ describe('guest entry', () => {
     expect(storage).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ['/help', 'Need help now?'],
+    ['/help#professional-treatment', 'Need help now?'],
+    ['/', 'Sobrkey'],
+  ])('goes back to the top from %s by the "%s" link', (path, name) => {
+    window.history.pushState({}, '', path);
+    render(<GuestApp />);
+    vi.mocked(window.scrollTo).mockClear();
+
+    fireEvent.click(screen.getByRole('link', { name }));
+
+    expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
+  });
+
   it('goes from the emergency part to the 988 options', () => {
     window.history.pushState({}, '', '/help');
     render(<GuestApp />);
