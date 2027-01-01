@@ -36,7 +36,9 @@
       <p>Use the same browser you used before, not one inside an email or chat app.</p>
       <noscript><p>This page needs JavaScript to look in your browser.</p></noscript>
       <button type="button" id="find">Find my saved key</button>
-      <div id="result" role="status"></div>
+      <!-- Only this short line is announced. The key must never be in an announced area. -->
+      <p id="status" role="status"></p>
+      <div id="result"></div>
       <p>If you connected a wallet to the old site, disconnect it in your wallet app.</p>
       <p class="small">
         You don't need an account. Our web host, Vercel, records visits, including internet addresses

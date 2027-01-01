@@ -74,6 +74,19 @@ describe('saved key page', () => {
     expect(text()).not.toContain(key.nsec);
   });
 
+  it('announces one short line, and never has the key in an announced area', () => {
+    const key = madeUp();
+    open([{ type: 'nsec', pubkey: key.pubkey, data: { nsec: key.nsec } }]);
+    find();
+    press('Show key');
+
+    expect(screen.getByRole('status')).toHaveTextContent(/^1 account found\.$/);
+    expect(screen.getByText(key.nsec).closest('[role="status"], [aria-live]')).toBeNull();
+    for (const area of document.querySelectorAll('[role="status"], [aria-live]')) {
+      expect(area.innerHTML).not.toContain(key.nsec);
+    }
+  });
+
   it.each(['visibilitychange', 'pagehide'])('hides the key on %s', (event) => {
     const key = madeUp();
     open([{ type: 'nsec', pubkey: key.pubkey, data: { nsec: key.nsec } }]);
@@ -223,6 +236,7 @@ describe('saved key page', () => {
     const config = JSON.parse(readFileSync('vercel.json', 'utf8'));
     expect(config.rewrites[0]).toEqual({ source: '/my-key', destination: '/my-key.html' });
     expect(config.rewrites.at(-1).source).toBe('/(.*)');
+    expect(config.headers).toHaveLength(2);
     expect(config.headers[1]).toEqual({
       source: '/my-key(.*)',
       headers: [

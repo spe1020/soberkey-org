@@ -12,6 +12,8 @@ const FAILED = "That didn't work. Don't clear this browser's data: your key may 
 export function startKeyPage(page: Document) {
   const find = page.getElementById('find')!;
   const result = page.getElementById('result')!;
+  /** The one area a screen reader announces. It never holds anything saved. */
+  const status = page.getElementById('status')!;
   /** Takes every shown key off the page. */
   const hiders: (() => void)[] = [];
   const hideAll = () => hiders.forEach((hide) => hide());
@@ -35,7 +37,7 @@ export function startKeyPage(page: Document) {
       try {
         await act();
       } catch {
-        result.append(element('p', FAILED, 'warning'));
+        status.textContent = FAILED;
       }
     });
     return node;
@@ -171,9 +173,14 @@ export function startKeyPage(page: Document) {
     try {
       hideAll();
       hiders.length = 0;
-      result.replaceChildren(...draw(lookForKeys()));
+      status.textContent = '';
+      const saved = lookForKeys();
+      result.replaceChildren(...draw(saved));
+      const count = saved.state === 'read' ? saved.keys.length : 0;
+      status.textContent = count ? `${count} ${count === 1 ? 'account' : 'accounts'} found.` : 'No key to show. See below.';
     } catch {
-      result.replaceChildren(element('p', FAILED, 'warning'));
+      result.replaceChildren();
+      status.textContent = FAILED;
     }
   });
 }
