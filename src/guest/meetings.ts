@@ -20,7 +20,7 @@ export const MEETINGS: Meeting[] = [
     approach: 'Secular peer meetings about staying sober and directing your own recovery.',
     format: 'Online on Zoom. You can also phone in. Some chat-only meetings.',
     cost: 'Free. Donations are optional.',
-    joining: 'No registration. Non-members are asked to say why they are there.',
+    joining: 'No registration. Meetings are open to the public.',
     visibility:
       'Others see the screen name you choose. The camera is optional in most meetings; some require it. Recording is not allowed.',
     link: {
