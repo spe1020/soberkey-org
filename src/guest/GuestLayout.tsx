@@ -1,0 +1,23 @@
+import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+
+export function GuestLayout({ children }: { children: ReactNode }) {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="border-b">
+        <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-2">
+          <Link to="/" className="flex min-h-11 items-center text-lg font-semibold">
+            Sobrkey
+          </Link>
+          <Link
+            to="/help"
+            className="flex min-h-11 items-center rounded-md border-2 border-current px-4 font-semibold"
+          >
+            Need help now?
+          </Link>
+        </div>
+      </header>
+      <main className="mx-auto max-w-2xl space-y-6 px-4 py-6">{children}</main>
+    </div>
+  );
+}

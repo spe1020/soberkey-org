@@ -1,6 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import './lib/polyfills.ts';
 import './index.css';
-import { App } from './App';
+import { GuestApp } from './guest/GuestApp';
 
-createRoot(document.getElementById('root')!).render(<App />);
+createRoot(document.getElementById('root')!).render(<GuestApp />);
