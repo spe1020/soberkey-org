@@ -116,6 +116,7 @@ describe('saved key page', () => {
 
     press('Download as a file');
 
+    expect(text()).toContain('Check your Downloads for the file.');
     expect(names).toEqual([`nostr-key-${key.npub.slice(0, 12)}.txt`]);
     expect(blobs[0].size).toBe(key.nsec.length + 1);
   });
@@ -130,7 +131,29 @@ describe('saved key page', () => {
     find();
 
     expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(2);
-    expect(screen.getAllByText(/doesn't match this key/)).toHaveLength(1);
+    expect(screen.getAllByText(/couldn't match it to the account information/)).toHaveLength(1);
+  });
+
+  it('says how to clear the browser only when every saved key was read', () => {
+    const key = madeUp();
+    const entry = { type: 'nsec', pubkey: key.pubkey, data: { nsec: key.nsec } };
+    open([entry]);
+    find();
+    expect(text()).toContain('This key is still in this browser. You can remove it by clearing');
+    expect(text()).toContain('check that every key you want to keep works in another app');
+  });
+
+  it('with one key it cannot read, offers no way to clear the browser', () => {
+    const key = madeUp();
+    open([
+      { type: 'nsec', pubkey: key.pubkey, data: { nsec: key.nsec } },
+      { type: 'nsec', data: { nsec: 'nsec1damaged' } },
+    ]);
+    find();
+
+    expect(text()).toContain('This key is still in this browser.');
+    expect(text()).toContain("Don't clear this browser's data");
+    expect(text()).not.toMatch(/Before clearing|by clearing/);
   });
 
   it('never shows a remote signer\'s own key', () => {

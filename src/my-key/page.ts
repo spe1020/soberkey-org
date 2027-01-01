@@ -46,7 +46,7 @@ export function startKeyPage(page: Document) {
     box.append(element('h2', `Account ${npub.slice(0, 12)}…${npub.slice(-6)}`));
     if (mismatch) {
       box.append(
-        element('p', 'The account name saved here doesn\'t match this key. The public key above is the one this key belongs to.'),
+        element('p', "This key belongs to the account shown above. We couldn't match it to the account information saved here."),
       );
     }
 
@@ -101,7 +101,7 @@ export function startKeyPage(page: Document) {
       link.download = `nostr-key-${npub.slice(0, 12)}.txt`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 30_000);
-      note.textContent = 'The file is in your downloads. Downloads can sync to a cloud drive, so move it somewhere safe.';
+      note.textContent = 'Check your Downloads for the file. Downloads can sync to a cloud drive, so move it somewhere safe.';
     });
 
     const actions = element('div', '', 'actions');
@@ -155,9 +155,12 @@ export function startKeyPage(page: Document) {
       parts.push(element('p', 'An account here used a remote signer. Its key is in that signer app, not on this site.'));
     }
     if (saved.keys.length) {
-      parts.push(
-        element('p', "This key is still in this browser. Only after your saved copy works in another app, you can remove it by clearing this site's data in your browser's settings. That also removes the wallet connection and messages saved here."),
-      );
+      const still = saved.keys.length === 1 ? 'This key is still in this browser.' : 'These keys are still in this browser.';
+      // No way to clear is offered while something here can't be read: it may be a key.
+      const clearing = saved.unreadable
+        ? ''
+        : " You can remove them by clearing this site's data in your browser's settings. Before clearing this site's data, check that every key you want to keep works in another app. Clearing this site's data also removes the wallet connection and messages saved here.";
+      parts.push(element('p', still + (saved.keys.length === 1 ? clearing.replace('remove them', 'remove it') : clearing)));
     } else if (!saved.unreadable) {
       parts.push(element('p', 'No saved key was found here.'), otherPlaces());
     }
