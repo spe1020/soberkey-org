@@ -104,7 +104,7 @@ function CommentItem({ comment }: { comment: NostrEvent }) {
 
 function AnonymousPostForm() {
   const [isAnonymous, setIsAnonymous] = useState(false);
-  const [anonKey, setAnonKey] = useState<string | null>(null);
+  const [anonKey, setAnonKey] = useState<Uint8Array | null>(null);
   const [postContent, setPostContent] = useState('');
   const [isPosting, setIsPosting] = useState(false);
   const { user } = useCurrentUser();
@@ -134,7 +134,7 @@ function AnonymousPostForm() {
     try {
       if (isAnonymous && anonKey) {
         // Post anonymously with generated key
-        const { finalizeEvent, signEvent, getEventHash } = await import('nostr-tools');
+        const { finalizeEvent } = await import('nostr-tools');
         
         // First, create metadata event for "Sobrkey Anon" identity
         const unsignedMetadata = {
@@ -226,7 +226,7 @@ function AnonymousPostForm() {
         />
         <div className="flex items-center justify-between">
           <div className="text-xs text-muted-foreground">
-            {isAnonymous ? '🔒 Posting anonymously as "Sobrkey Anon"' : user ? ('Posting as: ' + (user?.profile?.display_name || user?.profile?.name || 'You')) : '🔐 Log in or toggle Anonymous to post'}
+            {isAnonymous ? '🔒 Posting anonymously as "Sobrkey Anon"' : user ? 'Posting as: You' : '🔐 Log in or toggle Anonymous to post'}
           </div>
           <Button
             onClick={handlePost}

@@ -42,7 +42,7 @@ export function extractMediaFromContent(content: string): MediaItem[] {
           alt: `Video from ${new URL(cleanUrl).hostname}`
         });
       }
-    } catch (error) {
+    } catch {
       // Skip invalid URLs
       console.warn('Invalid URL found in content:', url);
     }
