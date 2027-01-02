@@ -154,7 +154,7 @@ describe('saved key page', () => {
     find();
     expect(text()).toContain("This key is still in this browser. After you've checked");
     expect(text()).toContain('remove the saved keys by clearing');
-    expect(text()).toContain('check that every key you want to keep works in another app');
+    expect(text()).toContain('checked that every key you want to keep works in another app');
   });
 
   it('with one key it cannot read, offers no way to clear the browser', () => {
