@@ -99,7 +99,7 @@ const SignupDialog: React.FC<SignupDialogProps> = ({ isOpen, onClose, onComplete
 
       toast({
         title: 'Secret Key Saved!',
-        description: 'Your key has been safely stored.',
+        description: 'Your key was downloaded.',
       });
     } catch {
       toast({
@@ -384,7 +384,7 @@ const SignupDialog: React.FC<SignupDialogProps> = ({ isOpen, onClose, onComplete
                           Generating your secret key...
                         </p>
                         <p className='text-sm text-muted-foreground'>
-                          Creating your secure key
+                          Creating your key
                         </p>
                       </div>
                     </div>

@@ -20,9 +20,6 @@ import { NoteContent } from '@/components/NoteContent';
 import { extractMediaFromContent } from '@/lib/mediaExtract';
 import { MediaDisplay } from '@/components/MediaDisplay';
 import { ZapDialog } from '@/components/ZapDialog';
-import { generateSecretKey, getPublicKey } from 'nostr-tools';
-import { Switch } from '@/components/ui/switch';
-import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Send } from 'lucide-react';
 
@@ -65,6 +62,9 @@ const RECOVERY_RELAYS = [
   'wss://relay.snort.social',
 ];
 
+const PUBLIC_POST_WARNING =
+  "Anyone can see this, including people who aren't on Sobrkey. It can be copied, and it may stay online even if you delete it.";
+
 // Separate component for individual comments to avoid hook issues
 function CommentItem({ comment }: { comment: NostrEvent }) {
   const commentAuthor = useAuthor(comment.pubkey);
@@ -102,90 +102,31 @@ function CommentItem({ comment }: { comment: NostrEvent }) {
   );
 }
 
-function AnonymousPostForm() {
-  const [isAnonymous, setIsAnonymous] = useState(false);
-  const [anonKey, setAnonKey] = useState<string | null>(null);
+// SK-SEC-003: posting needs a login and uses that account.
+function PostForm() {
   const [postContent, setPostContent] = useState('');
   const [isPosting, setIsPosting] = useState(false);
-  const { user } = useCurrentUser();
+  const { user, metadata } = useCurrentUser();
   const { nostr } = useNostr();
 
-  // Generate anonymous key when toggled on
-  const handleToggleAnon = (checked: boolean) => {
-    setIsAnonymous(checked);
-    if (checked && !anonKey) {
-      const key = generateSecretKey();
-      setAnonKey(key);
-      console.log('Anonymous key generated, pubkey:', getPublicKey(key));
-    }
-  };
-
   const handlePost = async () => {
-    if (!postContent.trim()) return;
-    
-    // Allow posting anonymously without login, but require login for public posts
-    if (!isAnonymous && !user) {
-      alert('Please log in to post publicly');
-      return;
-    }
+    if (!user || !postContent.trim()) return;
 
     setIsPosting(true);
 
     try {
-      if (isAnonymous && anonKey) {
-        // Post anonymously with generated key
-        const { finalizeEvent, signEvent, getEventHash } = await import('nostr-tools');
-        
-        // First, create metadata event for "Sobrkey Anon" identity
-        const unsignedMetadata = {
-          kind: 0,
-          content: JSON.stringify({
-            name: 'Sobrkey Anon',
-            about: 'Anonymous recovery support',
-          }),
-          tags: [],
-          created_at: Math.floor(Date.now() / 1000),
-        };
-        
-        const metadataEvent = finalizeEvent(unsignedMetadata, anonKey);
+      const event = await user.signer.signEvent({
+        kind: 1,
+        content: postContent.trim(),
+        tags: [
+          ['t', 'recovery'],
+          ['t', 'sobrkey'],
+        ],
+        created_at: Math.floor(Date.now() / 1000),
+      });
 
-        // Publish metadata to relays
-        await nostr.event(metadataEvent, { signal: AbortSignal.timeout(5000) });
-        
-        // Then create the post
-        const unsignedPost = {
-          kind: 1,
-          content: postContent.trim(),
-          tags: [
-            ['t', 'recovery'],
-            ['t', 'sobrkey'],
-            ['t', 'anonymous'],
-          ],
-          created_at: Math.floor(Date.now() / 1000),
-        };
-        
-        const postEvent = finalizeEvent(unsignedPost, anonKey);
-
-        // Publish post to relays
-        await nostr.event(postEvent, { signal: AbortSignal.timeout(5000) });
-        
-        alert('Posted anonymously! 🙈');
-      } else if (user) {
-        // Post with user's identity
-        const event = await user.signer.signEvent({
-          kind: 1,
-          content: postContent.trim(),
-          tags: [
-            ['t', 'recovery'],
-            ['t', 'sobrkey'],
-          ],
-          created_at: Math.floor(Date.now() / 1000),
-        });
-
-        await nostr.event(event, { signal: AbortSignal.timeout(5000) });
-        alert('Posted! ✅');
-      }
-
+      await nostr.event(event, { signal: AbortSignal.timeout(5000) });
+      alert('Posted! ✅');
       setPostContent('');
     } catch (error) {
       console.error('Failed to post:', error);
@@ -198,43 +139,27 @@ function AnonymousPostForm() {
   return (
     <Card className="border-2 border-primary/20">
       <CardHeader className="pb-3">
-        <div className="flex items-center justify-between">
-          <CardTitle className="text-base">Share Your Journey</CardTitle>
-          <div className="flex items-center gap-2">
-            <Switch
-              id="anonymous-mode"
-              checked={isAnonymous}
-              onCheckedChange={handleToggleAnon}
-            />
-            <Label htmlFor="anonymous-mode" className="text-sm cursor-pointer">
-              {isAnonymous ? 'Anonymous' : 'Public'}
-            </Label>
-          </div>
-        </div>
-        {isAnonymous && (
-          <p className="text-xs text-muted-foreground">
-            You will post as "Sobrkey Anon" - your identity will remain private
-          </p>
-        )}
+        <CardTitle className="text-base">Share Your Journey</CardTitle>
+        <p className="text-sm text-muted-foreground">{PUBLIC_POST_WARNING}</p>
       </CardHeader>
       <CardContent className="space-y-3">
         <Textarea
-          placeholder={isAnonymous ? "Share anonymously..." : "Share your recovery journey..."}
+          placeholder="Share your recovery journey..."
           value={postContent}
           onChange={(e) => setPostContent(e.target.value)}
           className="min-h-[100px]"
         />
         <div className="flex items-center justify-between">
           <div className="text-xs text-muted-foreground">
-            {isAnonymous ? '🔒 Posting anonymously as "Sobrkey Anon"' : user ? ('Posting as: ' + (user?.profile?.display_name || user?.profile?.name || 'You')) : '🔐 Log in or toggle Anonymous to post'}
+            {user ? ('Posting as: ' + (metadata?.display_name || metadata?.name || 'You')) : 'Log in to post'}
           </div>
           <Button
             onClick={handlePost}
-            disabled={!postContent.trim() || isPosting || (!user && !isAnonymous)}
+            disabled={!user || !postContent.trim() || isPosting}
             size="sm"
           >
             <Send className="h-4 w-4 mr-2" />
-            {isPosting ? 'Posting...' : 'Post'}
+            {isPosting ? 'Posting...' : 'Post publicly'}
           </Button>
         </div>
       </CardContent>
@@ -993,7 +918,7 @@ const Index = () => {
 
   useSeoMeta({
     title: 'SoberKey - Recovery Community on Nostr',
-    description: 'A safe, decentralized space for recovery support, sobriety, and healing. Join our compassionate community built on the Nostr protocol.',
+    description: 'Recovery posts on the Nostr network. Anything you post here is public.',
   });
 
   const categoryTags: Record<string, string[]> = {
@@ -1032,16 +957,16 @@ const Index = () => {
                 SoberKey
               </h1>
               <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                A decentralized sanctuary for recovery, healing, and hope
+                A place for recovery, healing, and hope
               </p>
             </div>
 
             {/* Mission Statement */}
             <div className="bg-card/80 backdrop-blur-sm border rounded-2xl p-6 md:p-8 shadow-xl">
               <p className="text-base md:text-lg leading-relaxed text-foreground/90">
-                Built on the censorship-resistant Nostr protocol, SoberKey provides a{' '}
-                <span className="font-semibold text-primary">safe, judgment-free space</span> exclusively for
-                recovery support and sobriety content. Whether you're{' '}
+                Built on the censorship-resistant Nostr protocol, SoberKey shows{' '}
+                <span className="font-semibold text-primary">public posts</span> about
+                recovery and sobriety. Whether you're{' '}
                 <span className="font-semibold text-secondary">one day or many years</span> into your journey,
                 you belong here.
               </p>
@@ -1105,11 +1030,11 @@ const Index = () => {
             <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
               <CardHeader>
                 <Shield className="h-8 w-8 text-primary mb-2" />
-                <CardTitle className="text-base">Safe & Judgment-Free</CardTitle>
+                <CardTitle className="text-base">Posts Are Public</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  A compassionate space where everyone's journey is respected and supported.
+                  {PUBLIC_POST_WARNING}
                 </p>
               </CardContent>
             </Card>
@@ -1152,9 +1077,9 @@ const Index = () => {
             </CardHeader>
             <CardContent className="p-6">
               <Tabs value={selectedCategory} onValueChange={setSelectedCategory} className="space-y-6">
-                {/* Anonymous Post Form */}
+                {/* Post Form */}
                 <div className="mb-6">
-                  <AnonymousPostForm />
+                  <PostForm />
                 </div>
                 
                 <TabsList className="grid w-full grid-cols-4 h-auto gap-2">

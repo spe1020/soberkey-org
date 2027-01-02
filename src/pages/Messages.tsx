@@ -5,7 +5,7 @@ import { RelaySelector } from '@/components/RelaySelector';
 const Messages = () => {
   useSeoMeta({
     title: 'Messages',
-    description: 'Private encrypted messaging on Nostr',
+    description: 'Messages on Nostr',
   });
 
   return (
