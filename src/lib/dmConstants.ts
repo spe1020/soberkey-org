@@ -50,7 +50,7 @@ export const PROTOCOL_CONFIG = {
   },
   [MESSAGE_PROTOCOL.NIP17]: {
     label: 'NIP-17',
-    description: 'Private DMs',
+    description: 'Gift-wrapped messages',
     kind: 1059,
   },
   [MESSAGE_PROTOCOL.UNKNOWN]: {

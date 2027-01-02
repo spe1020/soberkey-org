@@ -1,6 +1,6 @@
 # SoberKey.org
 
-A decentralized recovery community platform built on the Nostr protocol. SoberKey provides a safe, censorship-resistant space exclusively for recovery support and sobriety content.
+A decentralized recovery community platform built on the Nostr protocol. SoberKey shows public posts about recovery and sobriety. Anyone can see what is posted.
 
 ![SoberKey](https://img.shields.io/badge/Nostr-Recovery-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
