@@ -119,7 +119,7 @@ export const DMStatusInfo = ({ clearCacheAndRefetch }: DMStatusInfoProps) => {
               {scanProgress.nip17 !== null && (
                 <div className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-muted-foreground">NIP-17 (Private)</span>
+                    <span className="text-muted-foreground">NIP-17</span>
                     <span className="text-muted-foreground">{scanProgress.nip17.current} events</span>
                   </div>
                   <p className="text-xs text-muted-foreground">{scanProgress.nip17.status}</p>
@@ -143,7 +143,7 @@ export const DMStatusInfo = ({ clearCacheAndRefetch }: DMStatusInfoProps) => {
                 </Badge>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">NIP-17 (Private DMs)</span>
+                <span className="text-sm text-muted-foreground">NIP-17</span>
                 <Badge variant={subscriptions.isNIP17Connected ? 'default' : 'secondary'}>
                   {subscriptions.isNIP17Connected ? 'Connected' : 'Disconnected'}
                 </Badge>

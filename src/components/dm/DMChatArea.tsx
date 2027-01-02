@@ -203,7 +203,7 @@ const EmptyState = ({ isLoading }: { isLoading: boolean }) => {
           <>
             <p className="text-sm">Select a conversation to start messaging</p>
             <p className="text-xs mt-2">
-              Your messages are encrypted and stored locally
+              Message text is encrypted. Relays can still see that messages were sent, and sometimes who wrote to whom.
             </p>
           </>
         )}
