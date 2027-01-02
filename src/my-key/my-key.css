@@ -8,6 +8,7 @@ h2 { font-size: 1.125rem; }
 button { min-height: 44px; padding: 8px 16px; border: 2px solid; border-radius: 6px; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .account { border: 1px solid; border-radius: 8px; padding: 0 16px 16px; margin-block: 16px; }
+.addresses .action { overflow-wrap: anywhere; }
 .warning { border-left: 4px solid #b91c1c; padding-left: 12px; font-weight: 600; }
 .key { display: block; overflow-wrap: anywhere; user-select: all; font-size: 1rem; padding: 12px; border: 1px dashed; }
 .small { font-size: 0.875rem; }

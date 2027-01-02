@@ -124,7 +124,12 @@ export function startKeyPage(page: Document) {
       element('p', 'Safari can delete a site\'s saved data after seven days of Safari use without a tap on that site, so don\'t wait.'),
       element('p', 'The old site ran at more than one address, and each keeps its own data. Also try:'),
     );
-    const list = element('ul');
+    box.append(otherAddresses());
+    return box;
+  }
+
+  function otherAddresses() {
+    const list = element('ul', '', 'addresses');
     for (const host of ADDRESSES.filter((a) => a !== page.location.hostname)) {
       const link = element('a', `${host}/my-key`, 'action');
       link.href = `https://${host}/my-key`;
@@ -133,8 +138,7 @@ export function startKeyPage(page: Document) {
       item.append(link);
       list.append(item);
     }
-    box.append(list);
-    return box;
+    return list;
   }
 
   const NOTHING_TO_LIST = {
@@ -161,6 +165,11 @@ export function startKeyPage(page: Document) {
       parts.push(element('p', 'An account here used a remote signer. Its key is in that signer app, not on this site.'));
     }
     if (saved.keys.length) {
+      // Browsers can clear these addresses together, so they come before how to clear.
+      parts.push(
+        element('p', 'The old site ran at more than one address, and each keeps its own keys. Look at these too before you clear anything, because clearing one can also clear another:'),
+        otherAddresses(),
+      );
       const still = saved.keys.length === 1 ? 'This key is still in this browser.' : 'These keys are still in this browser.';
       // No way to clear is offered while something here can't be read: it may be a key.
       const clearing = saved.unreadable

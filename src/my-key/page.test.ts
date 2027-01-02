@@ -157,6 +157,23 @@ describe('saved key page', () => {
     expect(text()).toContain('checked that every key you want to keep works in another app');
   });
 
+  it('with a key found, links the other addresses before saying how to clear', () => {
+    const key = madeUp();
+    open([{ type: 'nsec', pubkey: key.pubkey, data: { nsec: key.nsec } }]);
+    find();
+
+    const clearing = screen.getByText(/remove the saved keys by clearing/);
+    const links = screen.getAllByRole('link', { name: /\/my-key$/ });
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      'https://sobrkey.org/my-key',
+      'https://www.sobrkey.org/my-key',
+      'https://soberkey-org.vercel.app/my-key',
+    ]);
+    for (const link of links) {
+      expect(link.compareDocumentPosition(clearing) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+  });
+
   it('with one key it cannot read, offers no way to clear the browser', () => {
     const key = madeUp();
     open([
