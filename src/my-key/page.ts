@@ -167,7 +167,7 @@ export function startKeyPage(page: Document) {
     if (saved.keys.length) {
       // Browsers can clear these addresses together, so they come before how to clear.
       parts.push(
-        element('p', 'The old site ran at more than one address, and each keeps its own keys. Look at these too before you clear anything, because clearing one can also clear another:'),
+        element('p', 'Check the other Sobrkey addresses below for saved keys before you clear any site data. Your browser may clear data for more than one address at once.'),
         otherAddresses(),
       );
       const still = saved.keys.length === 1 ? 'This key is still in this browser.' : 'These keys are still in this browser.';
