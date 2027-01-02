@@ -9,7 +9,7 @@ import { primaryLink, textLink, urgentLink } from './styles';
 /** One kind of help. The id is a link target; scroll-mt clears the sticky header. */
 function Need({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 space-y-3 rounded-lg border bg-card p-4">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 space-y-3 rounded-lg border bg-card p-4">
       <h2 id={`${id}-title`} tabIndex={-1} className="text-xl font-semibold">{title}</h2>
       {children}
     </section>
