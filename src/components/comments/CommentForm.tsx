@@ -7,6 +7,7 @@ import { usePostComment } from '@/hooks/usePostComment';
 import { LoginArea } from '@/components/auth/LoginArea';
 import { NostrEvent } from '@nostrify/nostrify';
 import { MessageSquare, Send } from 'lucide-react';
+import { PUBLIC_POST_WARNING } from '@/lib/publicPostWarning';
 
 interface CommentFormProps {
   root: NostrEvent | URL;
@@ -63,6 +64,7 @@ export function CommentForm({
     <Card className={compact ? "border-dashed" : ""}>
       <CardContent className={compact ? "p-4" : "p-6"}>
         <form onSubmit={handleSubmit} className="space-y-4">
+          <p className="text-sm text-muted-foreground">{PUBLIC_POST_WARNING}</p>
           <Textarea
             value={content}
             onChange={(e) => setContent(e.target.value)}
@@ -80,7 +82,7 @@ export function CommentForm({
               size={compact ? "sm" : "default"}
             >
               <Send className="h-4 w-4 mr-2" />
-              {isPending ? 'Posting...' : (reply ? 'Reply' : 'Comment')}
+              {isPending ? 'Posting...' : (reply ? 'Reply publicly' : 'Comment publicly')}
             </Button>
           </div>
         </form>

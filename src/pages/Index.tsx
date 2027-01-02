@@ -22,6 +22,7 @@ import { MediaDisplay } from '@/components/MediaDisplay';
 import { ZapDialog } from '@/components/ZapDialog';
 import { Textarea } from '@/components/ui/textarea';
 import { Send } from 'lucide-react';
+import { PUBLIC_POST_WARNING } from '@/lib/publicPostWarning';
 
 
 const RECOVERY_TAGS = [
@@ -61,9 +62,6 @@ const RECOVERY_RELAYS = [
   'wss://nostr.wine',
   'wss://relay.snort.social',
 ];
-
-const PUBLIC_POST_WARNING =
-  "Anyone can see this, including people who aren't on Sobrkey. It can be copied, and it may stay online even if you delete it.";
 
 // Separate component for individual comments to avoid hook issues
 function CommentItem({ comment }: { comment: NostrEvent }) {
@@ -137,7 +135,7 @@ function PostForm() {
   };
 
   return (
-    <Card className="border-2 border-primary/20">
+    <Card role="group" aria-label="New post" className="border-2 border-primary/20">
       <CardHeader className="pb-3">
         <CardTitle className="text-base">Share Your Journey</CardTitle>
         <p className="text-sm text-muted-foreground">{PUBLIC_POST_WARNING}</p>
@@ -462,7 +460,8 @@ function PostCard({ event }: { event: NostrEvent }) {
             
             {/* Comment Input */}
             {user && (
-              <div className="space-y-2 pt-2 border-t">
+              <div role="group" aria-label="New reply" className="space-y-2 pt-2 border-t">
+                <p className="text-sm text-muted-foreground">{PUBLIC_POST_WARNING}</p>
                 <textarea
                   value={commentText}
                   onChange={(e) => setCommentText(e.target.value)}
@@ -479,7 +478,7 @@ function PostCard({ event }: { event: NostrEvent }) {
                   disabled={!commentText.trim()}
                   size="sm"
                 >
-                  Post Comment
+                  Reply publicly
                 </Button>
               </div>
             )}

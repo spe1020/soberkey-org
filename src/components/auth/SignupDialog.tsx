@@ -326,10 +326,6 @@ const SignupDialog: React.FC<SignupDialogProps> = ({ isOpen, onClose, onComplete
                     Decentralized and censorship-resistant
                   </div>
                   <div className='flex items-center justify-center gap-2 text-blue-700 dark:text-blue-300'>
-                    <User className='w-4 h-4' />
-                    You are in control of your data
-                  </div>
-                  <div className='flex items-center justify-center gap-2 text-blue-700 dark:text-blue-300'>
                     <Globe className='w-4 h-4' />
                     Join a global network
                   </div>
@@ -535,8 +531,7 @@ const SignupDialog: React.FC<SignupDialogProps> = ({ isOpen, onClose, onComplete
                       </>
                     ) : (
                       <>
-                        <span className="hidden sm:inline">My Key is Safe - Continue</span>
-                        <span className="sm:hidden">Key Secured - Continue</span>
+                        I saved my key - Continue
                       </>
                     )}
                   </span>

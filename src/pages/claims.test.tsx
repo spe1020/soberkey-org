@@ -1,12 +1,19 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { TestApp } from '@/test/TestApp';
+import { CommentForm } from '@/components/comments/CommentForm';
 import Index from './Index';
 
 // SK-SEC-003 and 004: no "anonymous" posting and no privacy promises. All accounts are made up.
 
 const event = vi.fn();
-const nostr = { query: async () => [], group: () => ({ query: async () => [] }), event };
+const post = {
+  id: '2'.repeat(64), pubkey: 'b'.repeat(64), sig: '', created_at: 1700000000,
+  kind: 1, content: 'A made-up post', tags: [['t', 'recovery']],
+};
+const query = async ([filter]: { kinds: number[]; '#t'?: string[] }[]) =>
+  filter.kinds.includes(1) && filter['#t'] ? [post] : [];
+const nostr = { query, group: () => ({ query }), event };
 
 vi.mock('@nostrify/react', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@nostrify/react')>()),
@@ -41,7 +48,31 @@ describe('posting and privacy wording', () => {
     expect(document.body.textContent).not.toMatch(
       /anonym|private|confidential|secure|safe space|judgment-free|sanctuary/i,
     );
-    expect(screen.getAllByText(warning).length).toBeGreaterThan(0);
+  });
+
+  it('warns inside the form for a new post', () => {
+    render(<TestApp><Index /></TestApp>);
+
+    const form = screen.getByRole('group', { name: 'New post' });
+    expect(within(form).getByText(warning)).toBeInTheDocument();
+  });
+
+  it('warns beside the reply box and says the reply is public', async () => {
+    user = { pubkey: 'a'.repeat(64), signer: { signEvent } };
+    render(<TestApp><Index /></TestApp>);
+
+    fireEvent.click(await screen.findByRole('button', { name: /^Comment/ }));
+    const box = screen.getByRole('group', { name: 'New reply' });
+    expect(within(box).getByText(warning)).toBeInTheDocument();
+    expect(within(box).getByRole('button', { name: 'Reply publicly' })).toBeInTheDocument();
+  });
+
+  it('warns in the second comment form too', () => {
+    user = { pubkey: 'a'.repeat(64), signer: { signEvent } };
+    render(<TestApp><CommentForm root={post} /></TestApp>);
+
+    expect(screen.getByText(warning)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Comment publicly' })).toBeInTheDocument();
   });
 
   it('publishes nothing for a visitor who is not signed in', () => {
