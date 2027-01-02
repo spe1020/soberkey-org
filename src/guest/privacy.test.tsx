@@ -57,7 +57,9 @@ describe('guest privacy', () => {
   });
 
   it('sends both headers for every address', () => {
-    expect(JSON.parse(read('vercel.json')).headers).toEqual([
+    // The other rule is the key page's. A third, such as a looser policy, should be noticed.
+    expect(JSON.parse(read('vercel.json')).headers).toHaveLength(2);
+    expect(JSON.parse(read('vercel.json')).headers[0]).toEqual(
       {
         source: '/(.*)',
         headers: [
@@ -69,6 +71,6 @@ describe('guest privacy', () => {
           },
         ],
       },
-    ]);
+    );
   });
 });
